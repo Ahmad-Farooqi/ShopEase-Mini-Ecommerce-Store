@@ -11,64 +11,29 @@ type ProductsResponse = {
   products: Product[];
 };
 
-// Fetch products continuously until a successful response.
+// Fetchproducts from the dummy json api.....
 export const fetchProducts = createAsyncThunk<
   Product[],
   void,
   { rejectValue: string }
->("products/fetchProducts", async (_, { signal }) => {
-  const API_URL = "https://dummyjson.com/products?limit=0";
+>("products/fetchProducts", async (_, { rejectWithValue }) => {
+  try {
+    const response = await fetch("https://dummyjson.com/products?limit=0", {
+      cache: "no-store",
+    });
 
-  let attempt = 0;
-
-  while (!signal.aborted) {
-    attempt++;
-
-    try {
-      console.log(`Fetching products... Attempt ${attempt}`);
-
-      const response = await fetch(API_URL, {
-        cache: "no-store",
-        signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status}`);
-      }
-
-      const data: ProductsResponse = await response.json();
-
-      if (!Array.isArray(data.products)) {
-        throw new Error("Invalid products response.");
-      }
-
-      console.log("Products loaded successfully!");
-
-      return data.products;
-    } catch (error) {
-      if (signal.aborted) {
-        throw error;
-      }
-
-      console.error(`Attempt ${attempt} failed:`, error);
-
-      // Wait 5 seconds before the next request.
-      await new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(resolve, 5000);
-
-        signal.addEventListener(
-          "abort",
-          () => {
-            clearTimeout(timeout);
-            reject(new Error("Product fetching cancelled."));
-          },
-          { once: true },
-        );
-      });
+    if (!response.ok) {
+      return rejectWithValue("Failed to fetch products.");
     }
-  }
 
-  throw new Error("Product fetching cancelled.");
+    const data: ProductsResponse = await response.json();
+
+    return data.products;
+  } catch {
+    return rejectWithValue(
+      "Unable to load products. Please check your internet connection.",
+    );
+  }
 });
 
 const initialState: ProductsState = {
@@ -110,7 +75,8 @@ const productsSlice = createSlice({
 
       .addCase(fetchProducts.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Unable to load products.";
+        state.error =
+          action.payload || "Something went wrong while loading products.";
       });
   },
 });

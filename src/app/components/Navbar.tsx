@@ -24,7 +24,7 @@ function Navbar() {
   };
 
   return (
-    <nav className="m-4 flex min-h-20 items-center justify-between gap-4 rounded-md bg-white px-5 py-3 text-black shadow-md dark:bg-gray-900 dark:text-white">
+    <nav className="sticky top-0 z-50 m-4 flex min-h-20 items-center justify-between gap-4 rounded-md bg-white px-5 py-3 text-black shadow-md dark:bg-gray-900 dark:text-white">
       <Link href="/" className="flex shrink-0 items-center">
         <PiShoppingCartSimpleFill className="text-4xl text-blue-600" />
 

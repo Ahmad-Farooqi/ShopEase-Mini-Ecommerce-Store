@@ -60,11 +60,19 @@ function Navbar() {
       </button>
 
       <div className="flex shrink-0 items-center gap-5 text-xl text-[#1F2937] dark:text-gray-200">
-        <Link href="/products" aria-label="Search products">
+        <Link
+          href="/products"
+          className="text-3xl"
+          aria-label="Search products"
+        >
           <FaSearch />
         </Link>
 
-        <Link href="/cart" className="relative" aria-label="Shopping cart">
+        <Link
+          href="/cart"
+          className="relative text-4xl"
+          aria-label="Shopping cart"
+        >
           <IoCartOutline />
 
           {cartCount > 0 && (

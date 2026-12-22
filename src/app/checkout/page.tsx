@@ -2,10 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-
 import ProtectedRoute from "../components/protected-route";
 import { useAuth } from "../context/AuthContext";
-
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { clearCart } from "../../redux/cartSlice";
 import { addOrder } from "../../redux/ordersSlice";

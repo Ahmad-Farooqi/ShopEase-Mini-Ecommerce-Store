@@ -21,8 +21,8 @@ export default function ProtectedRoute({
 
   if (isLoading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-lg font-semibold text-gray-600">
+      <div className="flex min-h-screen items-center justify-center bg-white transition-colors duration-300 dark:bg-gray-900">
+        <p className="text-lg font-semibold text-gray-600 dark:text-gray-300">
           Checking authentication...
         </p>
       </div>
